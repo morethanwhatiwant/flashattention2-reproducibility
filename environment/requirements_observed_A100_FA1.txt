@@ -1,0 +1,12 @@
+# Observed A100 FA1 environment requirements (documentation, not a lockfile)
+# Source: environment/ENVIRONMENT_A100.md
+python==3.11.15
+torch==2.1.2+cu121
+flash-attn==1.0.9
+numpy<2
+setuptools<70
+wheel
+packaging
+psutil
+ninja
+einops

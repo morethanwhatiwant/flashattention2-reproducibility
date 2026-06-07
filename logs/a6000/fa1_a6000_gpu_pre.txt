@@ -1,0 +1,5 @@
+=== sweep pre-run GPU 7 snapshot ===
+Thu Jun  4 14:09:38 UTC 2026
+memory.used [MiB], memory.free [MiB], utilization.gpu [%], temperature.gpu, driver_version
+1 MiB, 48539 MiB, 0 %, 32, 575.57.08
+pid, process_name, used_gpu_memory [MiB]

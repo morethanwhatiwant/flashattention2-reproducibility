@@ -1,0 +1,12 @@
+Artifact Notice
+
+This repository is a course reproducibility artifact package for the paper
+"FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning".
+
+The included benchmark scripts and modified/backported files may derive from the upstream
+FlashAttention project. Upstream source code remains subject to its original license and
+copyright notices. This package does not re-license upstream code.
+
+Original experimental notes, result summaries, packaging metadata, and course-specific
+analysis documents in this repository are provided for academic review and reproducibility
+assessment.

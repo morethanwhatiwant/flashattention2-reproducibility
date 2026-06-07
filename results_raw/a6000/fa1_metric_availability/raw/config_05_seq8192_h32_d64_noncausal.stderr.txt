@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/nas/home/ohsohs/flash-attention/results/fa1_a6000_phase4_official/configs/config_05_seq8192_h32_d64_noncausal.py", line 70, in <module>
+    benchmark_all(fn, qkv, repeats=repeats, desc='PyTorch Standard Attention')
+  File "/nas/home/ohsohs/flash-attention-fa1/flash_attn/utils/benchmark.py", line 91, in benchmark_all
+    benchmark_backward(fn, *inputs, grad=grad, repeats=repeats, desc=desc, verbose=verbose,
+  File "/nas/home/ohsohs/flash-attention-fa1/flash_attn/utils/benchmark.py", line 44, in benchmark_backward
+    y.backward(grad, retain_graph=True)
+  File "/nas/home/ohsohs/flash-attention-fa1/.venv/lib/python3.11/site-packages/torch/_tensor.py", line 492, in backward
+    torch.autograd.backward(
+  File "/nas/home/ohsohs/flash-attention-fa1/.venv/lib/python3.11/site-packages/torch/autograd/__init__.py", line 251, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacty of 47.40 GiB of which 1.90 GiB is free. Process 2596109 has 45.49 GiB memory in use. Of the allocated memory 45.10 GiB is allocated by PyTorch, and 69.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF

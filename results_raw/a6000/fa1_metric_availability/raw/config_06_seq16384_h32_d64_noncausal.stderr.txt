@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/nas/home/ohsohs/flash-attention/results/fa1_a6000_phase4_official/configs/config_06_seq16384_h32_d64_noncausal.py", line 70, in <module>
+    benchmark_all(fn, qkv, repeats=repeats, desc='PyTorch Standard Attention')
+  File "/nas/home/ohsohs/flash-attention-fa1/flash_attn/utils/benchmark.py", line 89, in benchmark_all
+    benchmark_forward(fn, *inputs, repeats=repeats, desc=desc, verbose=verbose,
+  File "/nas/home/ohsohs/flash-attention-fa1/flash_attn/utils/benchmark.py", line 17, in benchmark_forward
+    fn_amp(*inputs, **kwinputs)
+  File "/nas/home/ohsohs/flash-attention-fa1/flash_attn/utils/benchmark.py", line 15, in fn_amp
+    fn(*inputs, **kwinputs)
+  File "/nas/home/ohsohs/flash-attention/results/fa1_a6000_phase4_official/configs/config_06_seq16384_h32_d64_noncausal.py", line 69, in <lambda>
+    fn = lambda qkv: attention_ref(qkv, attention_mask_bool, dropout_p, causal=causal)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nas/home/ohsohs/flash-attention/results/fa1_a6000_phase4_official/configs/config_06_seq16384_h32_d64_noncausal.py", line 33, in attention_ref
+    attention_drop = F.dropout(attention, dropout_p)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nas/home/ohsohs/flash-attention-fa1/.venv/lib/python3.11/site-packages/torch/nn/functional.py", line 1266, in dropout
+    return _VF.dropout_(input, p, training) if inplace else _VF.dropout(input, p, training)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacty of 47.40 GiB of which 6.29 GiB is free. Process 2597525 has 41.11 GiB memory in use. Of the allocated memory 40.78 GiB is allocated by PyTorch, and 13.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF

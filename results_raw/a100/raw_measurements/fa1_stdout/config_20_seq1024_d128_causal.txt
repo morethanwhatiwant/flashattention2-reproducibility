@@ -1,0 +1,30 @@
+FlashAttention - Forward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f4445c84150>
+fn_amp(*inputs, **kwinputs)
+  1.34 ms
+  1 measurement, 30 runs , 128 threads
+FlashAttention - Backward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f4444992050>
+y.backward(grad, retain_graph=True)
+  3.16 ms
+  1 measurement, 30 runs , 128 threads
+FlashAttention - Forward + Backward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f4444993810>
+f(grad, *inputs, **kwinputs)
+  4.32 ms
+  1 measurement, 30 runs , 128 threads
+PyTorch Standard Attention - Forward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f4445d488d0>
+fn_amp(*inputs, **kwinputs)
+  6.37 ms
+  1 measurement, 30 runs , 128 threads
+PyTorch Standard Attention - Backward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f4444971550>
+y.backward(grad, retain_graph=True)
+  14.25 ms
+  1 measurement, 30 runs , 128 threads
+PyTorch Standard Attention - Forward + Backward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f4444992050>
+f(grad, *inputs, **kwinputs)
+  20.75 ms
+  1 measurement, 30 runs , 128 threads

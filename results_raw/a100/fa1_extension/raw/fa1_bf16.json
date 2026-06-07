@@ -1,0 +1,105 @@
+{
+  "run_idx": 1,
+  "dtype": "bf16",
+  "dtype_torch": "torch.bfloat16",
+  "timestamp": "2026-05-31 17:38:33",
+  "baseline": "FA1 (flash_attn_unpadded_qkvpacked_func, v1.0.9)",
+  "protocol": {
+    "repeats_inner": 30,
+    "warmup_inner": 30,
+    "statistic": "mean (Timer.timeit(N).mean = total/N)",
+    "dropout_p": 0.0,
+    "hidden_dim": 2048,
+    "total_tokens_target": 16384
+  },
+  "env": {
+    "python": "3.11.15",
+    "torch": "2.1.2+cu121",
+    "flash_attn": "1.0.9",
+    "cuda_runtime": "12.1",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "cuda_visible_devices": "7"
+  },
+  "results": [
+    {
+      "config_name": "noncausal_d64_seq512",
+      "config": {
+        "name": "noncausal_d64_seq512",
+        "batch_size": 32,
+        "nheads": 32,
+        "headdim": 64,
+        "seqlen": 512,
+        "causal": false
+      },
+      "fa1_measurement": {
+        "fwd_s": 0.0008772322908043861,
+        "bwd_s": 0.002506711520254612,
+        "status": "ok",
+        "fwd_tflops": 78.33669309298571,
+        "bwd_tflops": 68.5354858155158,
+        "fwdbwd_tflops": 71.0762890890704
+      },
+      "elapsed_s": 3.096527099609375
+    },
+    {
+      "config_name": "noncausal_d64_seq2048",
+      "config": {
+        "name": "noncausal_d64_seq2048",
+        "batch_size": 8,
+        "nheads": 32,
+        "headdim": 64,
+        "seqlen": 2048,
+        "causal": false
+      },
+      "fa1_measurement": {
+        "fwd_s": 0.0031099642316500344,
+        "bwd_s": 0.00678887702524662,
+        "status": "ok",
+        "fwd_tflops": 88.38619561812766,
+        "bwd_tflops": 101.22362870979184,
+        "fwdbwd_tflops": 97.19043364128211
+      },
+      "elapsed_s": 0.7693779468536377
+    },
+    {
+      "config_name": "causal_d64_seq16384",
+      "config": {
+        "name": "causal_d64_seq16384",
+        "batch_size": 1,
+        "nheads": 32,
+        "headdim": 64,
+        "seqlen": 16384,
+        "causal": true
+      },
+      "fa1_measurement": {
+        "fwd_s": 0.011939627304673194,
+        "bwd_s": 0.02812250473846992,
+        "status": "ok",
+        "fwd_tflops": 92.08927546219546,
+        "bwd_tflops": 97.74303871588768,
+        "fwdbwd_tflops": 96.05806034166518
+      },
+      "elapsed_s": 2.4965970516204834
+    },
+    {
+      "config_name": "causal_d128_seq16384",
+      "config": {
+        "name": "causal_d128_seq16384",
+        "batch_size": 1,
+        "nheads": 16,
+        "headdim": 128,
+        "seqlen": 16384,
+        "causal": true
+      },
+      "fa1_measurement": {
+        "fwd_s": 0.01545844537516435,
+        "bwd_s": 0.03123382752140363,
+        "status": "ok",
+        "fwd_tflops": 71.12692131011333,
+        "bwd_tflops": 88.00647527288618,
+        "fwdbwd_tflops": 82.41814883890265
+      },
+      "elapsed_s": 2.993255376815796
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[13:29:36] build start (CUDA_HOME=/nas/home/ohsohs/cuda-12.4, ARCH=8.6, MAX_JOBS=4)
+Resolved 14 packages in 39.92s
+   Building flash-attn @ file:///nas/home/ohsohs/flash-attention-fa1
+      Built flash-attn @ file:///nas/home/ohsohs/flash-attention-fa1
+Prepared 1 package in 3m 23s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 1 package in 40ms
+ + flash-attn==1.0.9 (from file:///nas/home/ohsohs/flash-attention-fa1)
+[13:33:40] build end (exit 0)

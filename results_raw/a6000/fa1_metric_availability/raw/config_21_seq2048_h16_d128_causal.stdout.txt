@@ -1,0 +1,6 @@
+FlashAttention - Forward pass
+<torch.utils.benchmark.utils.common.Measurement object at 0x7f76d4087b10>
+fn_amp(*inputs, **kwinputs)
+  4.85 ms
+  1 measurement, 30 runs , 48 threads
+FlashAttention - Backward pass

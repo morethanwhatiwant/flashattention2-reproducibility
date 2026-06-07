@@ -1,0 +1,216 @@
+{
+  "run_idx": 1,
+  "dtype": "bf16",
+  "dtype_torch": "torch.bfloat16",
+  "timestamp": "2026-05-31 17:26:40",
+  "protocol": {
+    "repeats_inner": 30,
+    "warmup_inner": 30,
+    "statistic": "mean (Timer.timeit(N).mean = total/N)",
+    "dropout_p": 0.0,
+    "hidden_dim": 2048,
+    "total_tokens_target": 16384
+  },
+  "env": {
+    "python": "3.11.15",
+    "torch": "2.1.2+cu121",
+    "flash_attn": "2.0.0.post1",
+    "triton": "2.1.0",
+    "xformers": "0.0.23",
+    "cuda_runtime": "12.1",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "cuda_visible_devices": "7"
+  },
+  "results": [
+    {
+      "config_name": "noncausal_d64_seq512",
+      "config": {
+        "name": "noncausal_d64_seq512",
+        "batch_size": 32,
+        "nheads": 32,
+        "headdim": 64,
+        "seqlen": 512,
+        "causal": false
+      },
+      "note": "Short seq \u2014 variability hotspot",
+      "measurements": {
+        "Pytorch": {
+          "fwd_s": 0.0023653496677676837,
+          "bwd_s": 0.0048323904474576315,
+          "status": "ok",
+          "fwd_tflops": 29.052565746380537,
+          "bwd_tflops": 35.55149231171604,
+          "fwdbwd_tflops": 33.415789501378924
+        },
+        "Flash": {
+          "fwd_s": 0.0004084895054499308,
+          "bwd_s": 0.0017665536453326544,
+          "status": "ok",
+          "fwd_tflops": 168.228255118351,
+          "bwd_tflops": 97.25076410439215,
+          "fwdbwd_tflops": 110.5808721493461
+        },
+        "Triton": {
+          "fwd_s": 0.0004876883700489998,
+          "bwd_s": 0.0026362504810094833,
+          "status": "ok",
+          "fwd_tflops": 140.9085821117602,
+          "bwd_tflops": 65.16781811044532,
+          "fwdbwd_tflops": 76.99195792340984
+        },
+        "xformers": {
+          "fwd_s": 0.0007812429219484329,
+          "bwd_s": 0.003140778715411822,
+          "status": "ok",
+          "fwd_tflops": 87.96172714706006,
+          "bwd_tflops": 54.69939381497419,
+          "fwdbwd_tflops": 61.325048868899785
+        }
+      },
+      "elapsed_s": 6.741830348968506
+    },
+    {
+      "config_name": "noncausal_d64_seq2048",
+      "config": {
+        "name": "noncausal_d64_seq2048",
+        "batch_size": 8,
+        "nheads": 32,
+        "headdim": 64,
+        "seqlen": 2048,
+        "causal": false
+      },
+      "note": "Middle anchor \u2014 paper Fig 5 reference point",
+      "measurements": {
+        "Pytorch": {
+          "fwd_s": 0.008087985217571259,
+          "bwd_s": 0.014881028048694133,
+          "status": "ok",
+          "fwd_tflops": 33.985955655164155,
+          "bwd_tflops": 46.17925355098729,
+          "fwdbwd_tflops": 41.88567715779924
+        },
+        "Flash": {
+          "fwd_s": 0.0014801584805051486,
+          "bwd_s": 0.004628586520751318,
+          "status": "ok",
+          "fwd_tflops": 185.70842957991206,
+          "bwd_tflops": 148.4675211922913,
+          "fwdbwd_tflops": 157.49105161634967
+        },
+        "Triton": {
+          "fwd_s": 0.001744577723244826,
+          "bwd_s": 0.008521192396680513,
+          "status": "ok",
+          "fwd_tflops": 157.56128447676213,
+          "bwd_tflops": 80.6453763005869,
+          "fwdbwd_tflops": 93.71656125794847
+        },
+        "xformers": {
+          "fwd_s": 0.0029761545980970063,
+          "bwd_s": 0.010083649928371111,
+          "status": "ok",
+          "fwd_tflops": 92.36009013771015,
+          "bwd_tflops": 68.14940743098643,
+          "fwdbwd_tflops": 73.66669787087405
+        }
+      },
+      "elapsed_s": 8.31944489479065
+    },
+    {
+      "config_name": "causal_d64_seq16384",
+      "config": {
+        "name": "causal_d64_seq16384",
+        "batch_size": 1,
+        "nheads": 32,
+        "headdim": 64,
+        "seqlen": 16384,
+        "causal": true
+      },
+      "note": "Long seq + causal \u2014 PT OOM expected",
+      "measurements": {
+        "Pytorch": {
+          "fwd_s": NaN,
+          "bwd_s": NaN,
+          "status": "skipped",
+          "error": "seqlen > 8k (paper OOM behavior)",
+          "fwd_tflops": NaN,
+          "bwd_tflops": NaN,
+          "fwdbwd_tflops": NaN
+        },
+        "Flash": {
+          "fwd_s": 0.005877233855426311,
+          "bwd_s": 0.01658564917743206,
+          "status": "ok",
+          "fwd_tflops": 187.07978188767268,
+          "bwd_tflops": 165.7323774326686,
+          "fwdbwd_tflops": 171.31775523145348
+        },
+        "Triton": {
+          "fwd_s": 0.007388971808056036,
+          "bwd_s": 0.04039936239520709,
+          "status": "ok",
+          "fwd_tflops": 148.80441505775218,
+          "bwd_tflops": 68.04015970722622,
+          "fwdbwd_tflops": 80.52782674632813
+        },
+        "xformers": {
+          "fwd_s": 0.011985886034866174,
+          "bwd_s": 0.04611537922173738,
+          "status": "ok",
+          "fwd_tflops": 91.73386302669583,
+          "bwd_tflops": 59.606558936076354,
+          "fwdbwd_tflops": 66.23419783063362
+        }
+      },
+      "elapsed_s": 18.086296558380127
+    },
+    {
+      "config_name": "causal_d128_seq16384",
+      "config": {
+        "name": "causal_d128_seq16384",
+        "batch_size": 1,
+        "nheads": 16,
+        "headdim": 128,
+        "seqlen": 16384,
+        "causal": true
+      },
+      "note": "Long seq + hdim=128 \u2014 PT OOM expected",
+      "measurements": {
+        "Pytorch": {
+          "fwd_s": NaN,
+          "bwd_s": NaN,
+          "status": "skipped",
+          "error": "seqlen > 8k (paper OOM behavior)",
+          "fwd_tflops": NaN,
+          "bwd_tflops": NaN,
+          "fwdbwd_tflops": NaN
+        },
+        "Flash": {
+          "fwd_s": 0.0057427776356538136,
+          "bwd_s": 0.014864786279698212,
+          "status": "ok",
+          "fwd_tflops": 191.45989929154223,
+          "bwd_tflops": 184.91884227048612,
+          "fwdbwd_tflops": 186.74166015077293
+        },
+        "Triton": {
+          "fwd_s": 0.006789100791017215,
+          "bwd_s": 0.04304103944450617,
+          "status": "ok",
+          "fwd_tflops": 161.9524678777467,
+          "bwd_tflops": 63.86414233754893,
+          "fwdbwd_tflops": 77.22817313029742
+        },
+        "xformers": {
+          "fwd_s": 0.009535534866154194,
+          "bwd_s": 0.03374642642835776,
+          "status": "ok",
+          "fwd_tflops": 115.30675973705999,
+          "bwd_tflops": 81.45393039691305,
+          "fwdbwd_tflops": 88.91211447259332
+        }
+      },
+      "elapsed_s": 37.1111626625061
+    }
+  ]
+}

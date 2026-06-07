@@ -1,0 +1,21 @@
+# Observed A6000 FA1 environment requirements (documentation, not a lockfile)
+# Source: environment/ENVIRONMENT_A6000.md and logs/fa1_a6000_env_info.txt
+python==3.11.15
+torch==2.1.2+cu121
+triton==2.1.0
+flash-attn==1.0.9
+einops==0.8.2
+filelock==3.29.0
+fsspec==2026.4.0
+jinja2==3.1.6
+markupsafe==3.0.3
+mpmath==1.3.0
+networkx==3.6.1
+ninja==1.13.0
+numpy==1.26.4
+packaging==26.2
+psutil==7.2.2
+setuptools==69.5.1
+sympy==1.14.0
+typing-extensions==4.15.0
+wheel==0.47.0

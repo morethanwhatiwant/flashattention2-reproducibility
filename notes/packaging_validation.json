@@ -1,0 +1,59 @@
+{
+  "created_at_utc": "2026-06-07T15:23:37.813237+00:00",
+  "required_top_level_files": {
+    "README.md": true,
+    "RESULTS.md": true,
+    "REPRODUCE.md": true,
+    "LIMITATIONS.md": true,
+    "MANIFEST.md": true,
+    "LICENSE": true,
+    ".gitignore": true
+  },
+  "required_directories": {
+    "figures/a100": true,
+    "figures/a6000": true,
+    "tables/a100": true,
+    "tables/a6000": true,
+    "scripts/a100": true,
+    "scripts/a6000": true,
+    "scripts/plotting": true,
+    "results_raw/a100": true,
+    "results_raw/a6000": true,
+    "logs/a100": true,
+    "logs/a6000": true,
+    "environment": true,
+    "notes": true
+  },
+  "presentation_absent": true,
+  "file_counts_by_directory": {
+    "figures/a100": 21,
+    "figures/a6000": 3,
+    "tables/a100": 10,
+    "tables/a6000": 9,
+    "scripts/a100": 30,
+    "scripts/a6000": 7,
+    "scripts/plotting": 6,
+    "results_raw/a100": 34,
+    "results_raw/a6000": 102,
+    "logs/a100": 9,
+    "logs/a6000": 7,
+    "environment": 9,
+    "notes": 18
+  },
+  "excluded_or_not_copied": [
+    "presentation/ (not present in input payloads; excluded by policy if present)"
+  ],
+  "duplicate_non_copy_log": [
+    "A100 root `plots/dtype_fwd_bwd_comparison.png` was not copied separately; canonical reviewer copy is under `figures/a100/` and/or source result subfolder.",
+    "A100 root `plots/fa1_fp16_bf16_comparison.png` was not copied separately; canonical reviewer copy is under `figures/a100/` and/or source result subfolder.",
+    "A100 root `plots/fig4_overlay_2x2.png` was not copied separately; canonical reviewer copy is under `figures/a100/` and/or source result subfolder.",
+    "A100 root `plots/fig5_overlay_2x2.png` was not copied separately; canonical reviewer copy is under `figures/a100/` and/or source result subfolder.",
+    "A100 root `plots/fig6_overlay_2x2.png` was not copied separately; canonical reviewer copy is under `figures/a100/` and/or source result subfolder.",
+    "A100 root `plots/variability_fwd_bwd_mean_std.png` was not copied separately; canonical reviewer copy is under `figures/a100/` and/or source result subfolder."
+  ],
+  "large_files_over_10MiB": [],
+  "missing_or_uncertain_artifacts": [
+    "No required artifact missing; presentation excluded by design."
+  ],
+  "final_zip_sha256": "See sibling file flashattention2-reproducibility-reviewer-first.sha256; not embedded here because embedding the archive hash inside the archive would change the hash."
+}

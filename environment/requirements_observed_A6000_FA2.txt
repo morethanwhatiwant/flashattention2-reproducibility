@@ -1,0 +1,7 @@
+# Observed A6000 FA2 environment requirements (documentation, not a lockfile)
+# Source: environment/ENVIRONMENT_A6000.md
+python==3.11.x
+torch==2.1.2+cu121
+triton==2.1.0
+flash-attn==2.0.0
+# xFormers was present for the A6000 main sweep; exact version should be checked from the original A6000 FA2 venv if a strict reinstall is needed.

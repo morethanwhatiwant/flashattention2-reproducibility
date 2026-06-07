@@ -1,0 +1,30 @@
+[a6000] config: causal=False, hdim=128, bs=32, seq=512, heads=16
+    Flash     OK   fwd=0.660ms bwd=3.316ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=3.175ms bwd=7.184ms
+    xformers  OK   fwd=1.233ms bwd=16.189ms
+
+[a6000] config: causal=False, hdim=128, bs=16, seq=1024, heads=16
+    Flash     OK   fwd=1.453ms bwd=4.888ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=4.686ms bwd=11.009ms
+    xformers  OK   fwd=2.317ms bwd=30.583ms
+
+[a6000] config: causal=False, hdim=128, bs=8, seq=2048, heads=16
+    Flash     OK   fwd=2.643ms bwd=8.084ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=9.866ms bwd=20.266ms
+    xformers  OK   fwd=4.462ms bwd=61.517ms
+
+[a6000] config: causal=False, hdim=128, bs=4, seq=4096, heads=16
+    Flash     OK   fwd=5.033ms bwd=14.500ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=16.381ms bwd=40.096ms
+    xformers  OK   fwd=8.750ms bwd=128.999ms
+
+[a6000] config: causal=False, hdim=128, bs=2, seq=8192, heads=16
+    Flash     OK   fwd=9.796ms bwd=27.405ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=30.285ms bwd=75.740ms
+    xformers  OK   fwd=17.614ms bwd=259.577ms
+

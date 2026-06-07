@@ -1,0 +1,106 @@
+=== MANIFEST — FA1 A6000 Phase 4 official baseline raw measurement ===
+
+created (UTC):      2026-06-04T14:25:15Z (sweep end) / package: 2026-06-04
+server / hostname:  daintlabI
+user:               ohsohs
+
+목적
+  A6000 (SM86, 48 GB) 에서 FA1 v1.0.9 의 24-config FP16 baseline raw measurement
+  만 확보한다. H 서버 A100 FA1 protocol 을 그대로 이식.
+  - 새 실험 설계 X
+  - plot / integrated summary / TFLOPs/s 계산 / ranking / FA2 통합 / A100 비교 X
+
+소프트웨어 버전
+  FA1 version:        1.0.9
+  Python:             3.11.15  (uv venv --python 3.11)
+  torch:              2.1.2+cu121
+  triton:             2.1.0
+  einops:             0.8.2
+  CUDA toolkit:       /nas/home/ohsohs/cuda-12.4  (nvcc release 12.4.131)
+  TORCH_CUDA_ARCH_LIST: 8.6  (A6000 SM86, single-target build)
+  MAX_JOBS:           4
+
+하드웨어
+  GPU:                 NVIDIA RTX A6000 (driver 575.57.08)
+  Physical GPU index:  7  (CUDA_VISIBLE_DEVICES=7 only)
+  VRAM:                48 GB
+
+실험 protocol
+  inner repeats:      30
+  dtype:              torch.float16
+  dropout_p:          0.1
+  total tokens:       16384 (batch × seqlen)
+  n (dim):            2048
+  configs:            24 (paper Fig 5 grid: 6 seqlen × 2 nheads × 2 causal)
+  config 생성 방법:   원본 benchmark_flash_attention.py 무수정 + helper 가
+                      24 사본 작성 (변경 변수: batch_size, nheads, seqlen,
+                      n=2048, causal). headdim = n // nheads 로 derive.
+
+자산 인벤토리 (이 zip 안)
+  MANIFEST.txt                            (이 파일)
+  env_info.txt                            (Step 2 환경 snapshot)
+  build.log                               (FA1 SM86 빌드 로그, 4 min 4 s)
+  gen_fa1_a6000_configs.py                (24 config 생성 helper)
+  run_sweep.sh                            (24 sequential runner)
+  parse_status.py                         (status 분류기 — interpretation X)
+  sweep_stdout.log                        (sweep 진행 로그)
+  sweep_gpu_pre.txt                       (sweep 시작 직전 GPU 7 snapshot)
+  sweep_gpu_post.txt                      (sweep 종료 직후 GPU 7 snapshot)
+  status_summary.csv                      (status 표, csv 14 col)
+  status_summary.md                       (status 표, markdown)
+  configs/                                24 generated .py files
+                                           (config_01_seq512_h32_d64_noncausal.py
+                                            ~ config_24_seq16384_h16_d128_causal.py)
+  raw/                                    per-config stdout/stderr/exitcode
+                                            - SMOKE_config_01.*  (Step 4 smoke test, 3 files)
+                                            - config_NN_*.*       (Step 5 sweep, 24 × 3 = 72 files)
+                                            총 75 files
+
+count summary
+  config 수:                 24
+  raw stdout files:          25  (24 sweep + 1 SMOKE)
+  raw stderr files:          25
+  raw exitcode files:        25
+
+sweep 결과 status 분포 (해석 X, count 만)
+  ok                          8
+  flash_ok_pytorch_failed     4
+  hardware_required          12
+  shmem_oom                   0
+  oom                         0
+  timeout                     0
+  error                       0
+  unknown                     0
+  total                      24
+
+sweep 시간
+  start (UTC):  2026-06-04T14:09:41Z
+  end   (UTC):  2026-06-04T14:25:15Z
+  duration:     15 min 34 s
+
+원본 무수정 확인
+  /nas/home/ohsohs/flash-attention-fa1/benchmarks/benchmark_flash_attention.py
+    SHA256 (생성 helper 실행 전/후 동일):
+      70bec0ea46a9d2b6cff6077cb5004b681812649cd5f967ce6e3717b216defcb4
+    git status: clean
+
+금지 작업 미수행 확인
+  [x] plot 생성 안 함 (matplotlib / png 0 건)
+  [x] integrated summary 생성 안 함 (FA2 + FA1 통합 표 / ranking 0 건)
+  [x] TFLOPs/s 계산 안 함
+  [x] FA2 결과 (causal_runs_a6000) 와 통합 안 함
+  [x] A100 결과 (fa1_extension_v1, causal_runs/...) 와 비교 안 함
+  [x] ranking 계산 안 함
+  [x] JOURNEY3.md 수정 안 함
+  [x] README 작성 안 함
+  [x] GitHub repo 정리 안 함
+  [x] 실패 config 재시도/임의 수정 안 함
+  [x] 결과 해석 안 함 (status 분류만 수행)
+
+참고
+  - run_sweep.sh 는 set -u 사용, set -e 미사용 (config 실패해도 sweep 계속).
+  - parse_status.py 의 stderr_head 추출 로직은 classify() 가 잡은 의미 있는
+    에러 라인을 우선 사용 (초기 버전이 'Traceback (most recent call last):'
+    만 잡던 문제 보정). 분류 결과 자체는 보정 전후 동일.
+  - SMOKE_config_01.* 는 Step 4 smoke test 산출물로 raw/ 에 공존. parse_status.py
+    는 config_NN_*.stdout.txt 만 읽으므로 SMOKE 파일은 무시됨.

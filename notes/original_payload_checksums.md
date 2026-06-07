@@ -1,0 +1,6 @@
+# Original Payload Checksums
+
+- `fa2_a100_reproduction_github_package.zip`: `91fc8bdb92237dadcc72982ee53fabcf4e0b6c303ca6087335490546df19545c` (5084565 bytes)
+- `fa2_a100_reproduction_github_package.sha256` content: `91fc8bdb92237dadcc72982ee53fabcf4e0b6c303ca6087335490546df19545c  fa2_a100_reproduction_github_package.zip`
+- `fa2_a6000_portability_github_package.zip`: `7f4cef3b2d709d9a77b06dcabd7f7529ec2c2576ab562dcb0660e1a808b5d707` (501988 bytes)
+- `fa2_a6000_portability_github_package.sha256` content: `7f4cef3b2d709d9a77b06dcabd7f7529ec2c2576ab562dcb0660e1a808b5d707  fa2_a6000_portability_github_package.zip`

@@ -1,0 +1,37 @@
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Virtual environments and local package caches
+.venv/
+venv/
+env/
+conda-env/
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Secrets and credentials
+.env
+*.pem
+*.key
+id_rsa
+id_dsa
+id_ed25519
+credentials.json
+
+# Large local artifacts not part of this release
+checkpoints/
+datasets/

@@ -1,0 +1,155 @@
+[a6000] device=NVIDIA RTX A6000
+[a6000] torch=2.1.2+cu121, dtype=torch.float16, repeats=30
+Ideal A100 fwd time: 2.643ms, bwd time: 6.608ms
+
+[a6000] config: causal=False, hdim=64, bs=32, seq=512, heads=32
+    Flash     OK   fwd=0.598ms bwd=3.224ms
+    Triton    OK   fwd=0.771ms bwd=4.448ms
+    Pytorch   OK   fwd=4.431ms bwd=10.979ms
+    xformers  OK   fwd=1.088ms bwd=6.140ms
+
+[a6000] config: causal=False, hdim=64, bs=16, seq=1024, heads=32
+    Flash     OK   fwd=1.313ms bwd=4.769ms
+    Triton    OK   fwd=1.454ms bwd=7.194ms
+    Pytorch   OK   fwd=7.631ms bwd=18.777ms
+    xformers  OK   fwd=2.179ms bwd=10.018ms
+
+[a6000] config: causal=False, hdim=64, bs=8, seq=2048, heads=32
+    Flash     OK   fwd=2.533ms bwd=7.894ms
+    Triton    OK   fwd=2.699ms bwd=13.536ms
+    Pytorch   OK   fwd=18.357ms bwd=40.186ms
+    xformers  OK   fwd=4.058ms bwd=18.113ms
+
+[a6000] config: causal=False, hdim=64, bs=4, seq=4096, heads=32
+    Flash     OK   fwd=4.834ms bwd=14.021ms
+    Triton    OK   fwd=5.200ms bwd=24.268ms
+    Pytorch   OK   fwd=31.064ms bwd=71.594ms
+    xformers  OK   fwd=7.927ms bwd=39.695ms
+
+[a6000] config: causal=False, hdim=64, bs=2, seq=8192, heads=32
+    Flash     OK   fwd=9.544ms bwd=26.678ms
+    Triton    OK   fwd=10.421ms bwd=44.179ms
+    Pytorch   OK   fwd=59.931ms bwd=145.366ms
+    xformers  OK   fwd=16.178ms bwd=75.476ms
+
+[a6000] config: causal=False, hdim=64, bs=1, seq=16384, heads=32
+    Flash     OK   fwd=19.468ms bwd=52.325ms
+    Triton    OK   fwd=21.089ms bwd=148.392ms
+    Pytorch   SKIPPED (seqlen > 8k, paper protocol)
+    xformers  OK   fwd=32.602ms bwd=141.226ms
+
+[a6000] config: causal=False, hdim=128, bs=32, seq=512, heads=16
+    Flash     OK   fwd=0.660ms bwd=3.316ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=3.175ms bwd=7.184ms
+    xformers  OK   fwd=1.233ms bwd=16.189ms
+
+[a6000] config: causal=False, hdim=128, bs=16, seq=1024, heads=16
+    Flash     OK   fwd=1.453ms bwd=4.888ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=4.686ms bwd=11.009ms
+    xformers  OK   fwd=2.317ms bwd=30.583ms
+
+[a6000] config: causal=False, hdim=128, bs=8, seq=2048, heads=16
+    Flash     OK   fwd=2.643ms bwd=8.084ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=9.866ms bwd=20.266ms
+    xformers  OK   fwd=4.462ms bwd=61.517ms
+
+[a6000] config: causal=False, hdim=128, bs=4, seq=4096, heads=16
+    Flash     OK   fwd=5.033ms bwd=14.500ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=16.381ms bwd=40.096ms
+    xformers  OK   fwd=8.750ms bwd=128.999ms
+
+[a6000] config: causal=False, hdim=128, bs=2, seq=8192, heads=16
+    Flash     OK   fwd=9.796ms bwd=27.405ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=30.285ms bwd=75.740ms
+    xformers  OK   fwd=17.614ms bwd=259.577ms
+
+[a6000] config: causal=False, hdim=128, bs=1, seq=16384, heads=16
+    Flash     OK   fwd=19.729ms bwd=53.191ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   SKIPPED (seqlen > 8k, paper protocol)
+    xformers  OK   fwd=34.748ms bwd=504.550ms
+
+[a6000] config: causal=True, hdim=64, bs=32, seq=512, heads=32
+    Flash     OK   fwd=0.733ms bwd=2.759ms
+    Triton    OK   fwd=0.571ms bwd=3.796ms
+    Pytorch   OK   fwd=6.082ms bwd=10.958ms
+    xformers  OK   fwd=0.657ms bwd=4.225ms
+
+[a6000] config: causal=True, hdim=64, bs=16, seq=1024, heads=32
+    Flash     OK   fwd=0.893ms bwd=3.539ms
+    Triton    OK   fwd=0.929ms bwd=5.323ms
+    Pytorch   OK   fwd=12.207ms bwd=18.811ms
+    xformers  OK   fwd=1.437ms bwd=6.490ms
+
+[a6000] config: causal=True, hdim=64, bs=8, seq=2048, heads=32
+    Flash     OK   fwd=1.601ms bwd=5.206ms
+    Triton    OK   fwd=1.647ms bwd=8.791ms
+    Pytorch   OK   fwd=27.195ms bwd=37.568ms
+    xformers  OK   fwd=2.314ms bwd=10.816ms
+
+[a6000] config: causal=True, hdim=64, bs=4, seq=4096, heads=32
+    Flash     OK   fwd=2.877ms bwd=8.464ms
+    Triton    OK   fwd=2.965ms bwd=14.532ms
+    Pytorch   OK   fwd=49.022ms bwd=71.498ms
+    xformers  OK   fwd=4.374ms bwd=20.142ms
+
+[a6000] config: causal=True, hdim=64, bs=2, seq=8192, heads=32
+    Flash     OK   fwd=5.715ms bwd=14.993ms
+    Triton    OK   fwd=5.693ms bwd=24.538ms
+    Pytorch   OK   fwd=97.066ms bwd=144.743ms
+    xformers  OK   fwd=8.611ms bwd=39.840ms
+
+[a6000] config: causal=True, hdim=64, bs=1, seq=16384, heads=32
+    Flash     OK   fwd=11.378ms bwd=28.017ms
+    Triton    OK   fwd=11.078ms bwd=77.254ms
+    Pytorch   SKIPPED (seqlen > 8k, paper protocol)
+    xformers  OK   fwd=17.729ms bwd=79.746ms
+
+[a6000] config: causal=True, hdim=128, bs=32, seq=512, heads=16
+    Flash     OK   fwd=0.754ms bwd=2.643ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=3.843ms bwd=7.184ms
+    xformers  OK   fwd=0.782ms bwd=9.156ms
+
+[a6000] config: causal=True, hdim=128, bs=16, seq=1024, heads=16
+    Flash     OK   fwd=0.900ms bwd=3.432ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=6.962ms bwd=11.080ms
+    xformers  OK   fwd=1.386ms bwd=16.311ms
+
+[a6000] config: causal=True, hdim=128, bs=8, seq=2048, heads=16
+    Flash     OK   fwd=1.889ms bwd=5.039ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=14.344ms bwd=20.257ms
+    xformers  OK   fwd=2.505ms bwd=32.345ms
+
+[a6000] config: causal=True, hdim=128, bs=4, seq=4096, heads=16
+    Flash     OK   fwd=3.254ms bwd=8.292ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=25.914ms bwd=37.230ms
+    xformers  OK   fwd=4.646ms bwd=65.164ms
+
+[a6000] config: causal=True, hdim=128, bs=2, seq=8192, heads=16
+    Flash     OK   fwd=6.165ms bwd=14.721ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   OK   fwd=49.106ms bwd=75.495ms
+    xformers  OK   fwd=9.055ms bwd=131.800ms
+
+[a6000] config: causal=True, hdim=128, bs=1, seq=16384, heads=16
+    Flash     OK   fwd=12.906ms bwd=28.093ms
+    Triton    SHMEM_OOM: OutOfResources: out of resource: shared memory, Required: 163842, Hardware limit: 101376. Reducing block sizes or `n
+    Pytorch   SKIPPED (seqlen > 8k, paper protocol)
+    xformers  OK   fwd=18.605ms bwd=258.581ms
+
+[a6000] saved to flash2_attn_time_a6000.plk
+
+[a6000] status summary:
+  ok           80
+  shmem_oom    12
+  skipped      4
+  total      96

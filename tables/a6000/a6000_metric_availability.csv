@@ -1,0 +1,361 @@
+figure,metric,config_idx,seqlen,headdim,causal,backend,available,status,reason,time_seconds
+5,fwd,01,512,64,False,PyTorch,True,ok,,4.430523e-03
+5,fwd,01,512,64,False,FlashAttention-1,True,ok,,1.340000e-03
+5,fwd,01,512,64,False,xFormers,True,ok,,1.088180e-03
+5,fwd,01,512,64,False,FlashAttention Triton,True,ok,,7.714912e-04
+5,fwd,01,512,64,False,FlashAttention-2,True,ok,,5.977845e-04
+5,fwd,02,1024,64,False,PyTorch,True,ok,,7.631059e-03
+5,fwd,02,1024,64,False,FlashAttention-1,True,ok,,2.760000e-03
+5,fwd,02,1024,64,False,xFormers,True,ok,,2.179304e-03
+5,fwd,02,1024,64,False,FlashAttention Triton,True,ok,,1.454147e-03
+5,fwd,02,1024,64,False,FlashAttention-2,True,ok,,1.313366e-03
+5,fwd,03,2048,64,False,PyTorch,True,ok,,1.835675e-02
+5,fwd,03,2048,64,False,FlashAttention-1,True,ok,,5.010000e-03
+5,fwd,03,2048,64,False,xFormers,True,ok,,4.057949e-03
+5,fwd,03,2048,64,False,FlashAttention Triton,True,ok,,2.698941e-03
+5,fwd,03,2048,64,False,FlashAttention-2,True,ok,,2.533038e-03
+5,fwd,04,4096,64,False,PyTorch,True,ok,,3.106418e-02
+5,fwd,04,4096,64,False,FlashAttention-1,True,ok,,9.440000e-03
+5,fwd,04,4096,64,False,xFormers,True,ok,,7.926512e-03
+5,fwd,04,4096,64,False,FlashAttention Triton,True,ok,,5.199667e-03
+5,fwd,04,4096,64,False,FlashAttention-2,True,ok,,4.834260e-03
+5,fwd,05,8192,64,False,PyTorch,True,ok,,5.993099e-02
+5,fwd,05,8192,64,False,FlashAttention-1,True,ok,,1.876000e-02
+5,fwd,05,8192,64,False,xFormers,True,ok,,1.617844e-02
+5,fwd,05,8192,64,False,FlashAttention Triton,True,ok,,1.042107e-02
+5,fwd,05,8192,64,False,FlashAttention-2,True,ok,,9.543855e-03
+5,fwd,06,16384,64,False,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+5,fwd,06,16384,64,False,FlashAttention-1,True,ok,,3.690000e-02
+5,fwd,06,16384,64,False,xFormers,True,ok,,3.260226e-02
+5,fwd,06,16384,64,False,FlashAttention Triton,True,ok,,2.108938e-02
+5,fwd,06,16384,64,False,FlashAttention-2,True,ok,,1.946790e-02
+5,fwd,07,512,128,False,PyTorch,True,ok,,3.175035e-03
+5,fwd,07,512,128,False,FlashAttention-1,True,ok,,2.630000e-03
+5,fwd,07,512,128,False,xFormers,True,ok,,1.233134e-03
+5,fwd,07,512,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,07,512,128,False,FlashAttention-2,True,ok,,6.597601e-04
+5,fwd,08,1024,128,False,PyTorch,True,ok,,4.686156e-03
+5,fwd,08,1024,128,False,FlashAttention-1,True,ok,,4.680000e-03
+5,fwd,08,1024,128,False,xFormers,True,ok,,2.317445e-03
+5,fwd,08,1024,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,08,1024,128,False,FlashAttention-2,True,ok,,1.453176e-03
+5,fwd,09,2048,128,False,PyTorch,True,ok,,9.865820e-03
+5,fwd,09,2048,128,False,FlashAttention-1,True,ok,,8.710000e-03
+5,fwd,09,2048,128,False,xFormers,True,ok,,4.462086e-03
+5,fwd,09,2048,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,09,2048,128,False,FlashAttention-2,True,ok,,2.643319e-03
+5,fwd,10,4096,128,False,PyTorch,True,ok,,1.638143e-02
+5,fwd,10,4096,128,False,FlashAttention-1,True,ok,,1.681000e-02
+5,fwd,10,4096,128,False,xFormers,True,ok,,8.750474e-03
+5,fwd,10,4096,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,10,4096,128,False,FlashAttention-2,True,ok,,5.032941e-03
+5,fwd,11,8192,128,False,PyTorch,True,ok,,3.028549e-02
+5,fwd,11,8192,128,False,FlashAttention-1,True,ok,,3.290000e-02
+5,fwd,11,8192,128,False,xFormers,True,ok,,1.761406e-02
+5,fwd,11,8192,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,11,8192,128,False,FlashAttention-2,True,ok,,9.796274e-03
+5,fwd,12,16384,128,False,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+5,fwd,12,16384,128,False,FlashAttention-1,True,ok,,6.612000e-02
+5,fwd,12,16384,128,False,xFormers,True,ok,,3.474827e-02
+5,fwd,12,16384,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,12,16384,128,False,FlashAttention-2,True,ok,,1.972930e-02
+5,fwd,13,512,64,True,PyTorch,True,ok,,6.082076e-03
+5,fwd,13,512,64,True,FlashAttention-1,True,ok,,1.090000e-03
+5,fwd,13,512,64,True,xFormers,True,ok,,6.567992e-04
+5,fwd,13,512,64,True,FlashAttention Triton,True,ok,,5.707579e-04
+5,fwd,13,512,64,True,FlashAttention-2,True,ok,,7.327880e-04
+5,fwd,14,1024,64,True,PyTorch,True,ok,,1.220724e-02
+5,fwd,14,1024,64,True,FlashAttention-1,True,ok,,1.980000e-03
+5,fwd,14,1024,64,True,xFormers,True,ok,,1.437227e-03
+5,fwd,14,1024,64,True,FlashAttention Triton,True,ok,,9.293953e-04
+5,fwd,14,1024,64,True,FlashAttention-2,True,ok,,8.929573e-04
+5,fwd,15,2048,64,True,PyTorch,True,ok,,2.719469e-02
+5,fwd,15,2048,64,True,FlashAttention-1,True,ok,,3.170000e-03
+5,fwd,15,2048,64,True,xFormers,True,ok,,2.313700e-03
+5,fwd,15,2048,64,True,FlashAttention Triton,True,ok,,1.646736e-03
+5,fwd,15,2048,64,True,FlashAttention-2,True,ok,,1.601272e-03
+5,fwd,16,4096,64,True,PyTorch,True,ok,,4.902206e-02
+5,fwd,16,4096,64,True,FlashAttention-1,True,ok,,5.510000e-03
+5,fwd,16,4096,64,True,xFormers,True,ok,,4.373588e-03
+5,fwd,16,4096,64,True,FlashAttention Triton,True,ok,,2.965356e-03
+5,fwd,16,4096,64,True,FlashAttention-2,True,ok,,2.876641e-03
+5,fwd,17,8192,64,True,PyTorch,True,ok,,9.706605e-02
+5,fwd,17,8192,64,True,FlashAttention-1,True,ok,,1.018000e-02
+5,fwd,17,8192,64,True,xFormers,True,ok,,8.611471e-03
+5,fwd,17,8192,64,True,FlashAttention Triton,True,ok,,5.692951e-03
+5,fwd,17,8192,64,True,FlashAttention-2,True,ok,,5.715372e-03
+5,fwd,18,16384,64,True,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+5,fwd,18,16384,64,True,FlashAttention-1,True,ok,,2.005000e-02
+5,fwd,18,16384,64,True,xFormers,True,ok,,1.772941e-02
+5,fwd,18,16384,64,True,FlashAttention Triton,True,ok,,1.107805e-02
+5,fwd,18,16384,64,True,FlashAttention-2,True,ok,,1.137797e-02
+5,fwd,19,512,128,True,PyTorch,True,ok,,3.843494e-03
+5,fwd,19,512,128,True,FlashAttention-1,True,ok,,1.850000e-03
+5,fwd,19,512,128,True,xFormers,True,ok,,7.820724e-04
+5,fwd,19,512,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,19,512,128,True,FlashAttention-2,True,ok,,7.539513e-04
+5,fwd,20,1024,128,True,PyTorch,True,ok,,6.962312e-03
+5,fwd,20,1024,128,True,FlashAttention-1,True,ok,,2.860000e-03
+5,fwd,20,1024,128,True,xFormers,True,ok,,1.386224e-03
+5,fwd,20,1024,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,20,1024,128,True,FlashAttention-2,True,ok,,8.995954e-04
+5,fwd,21,2048,128,True,PyTorch,True,ok,,1.434373e-02
+5,fwd,21,2048,128,True,FlashAttention-1,True,ok,,4.850000e-03
+5,fwd,21,2048,128,True,xFormers,True,ok,,2.504818e-03
+5,fwd,21,2048,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,21,2048,128,True,FlashAttention-2,True,ok,,1.889273e-03
+5,fwd,22,4096,128,True,PyTorch,True,ok,,2.591407e-02
+5,fwd,22,4096,128,True,FlashAttention-1,True,ok,,8.900000e-03
+5,fwd,22,4096,128,True,xFormers,True,ok,,4.646023e-03
+5,fwd,22,4096,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,22,4096,128,True,FlashAttention-2,True,ok,,3.253930e-03
+5,fwd,23,8192,128,True,PyTorch,True,ok,,4.910578e-02
+5,fwd,23,8192,128,True,FlashAttention-1,True,ok,,1.695000e-02
+5,fwd,23,8192,128,True,xFormers,True,ok,,9.054658e-03
+5,fwd,23,8192,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,23,8192,128,True,FlashAttention-2,True,ok,,6.165177e-03
+5,fwd,24,16384,128,True,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+5,fwd,24,16384,128,True,FlashAttention-1,True,ok,,3.402000e-02
+5,fwd,24,16384,128,True,xFormers,True,ok,,1.860530e-02
+5,fwd,24,16384,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+5,fwd,24,16384,128,True,FlashAttention-2,True,ok,,1.290613e-02
+6,bwd,01,512,64,False,PyTorch,True,ok,,1.097886e-02
+6,bwd,01,512,64,False,FlashAttention-1,True,ok,,3.640000e-03
+6,bwd,01,512,64,False,xFormers,True,ok,,6.139530e-03
+6,bwd,01,512,64,False,FlashAttention Triton,True,ok,,4.395799e-03
+6,bwd,01,512,64,False,FlashAttention-2,True,ok,,3.223923e-03
+6,bwd,02,1024,64,False,PyTorch,True,ok,,1.877741e-02
+6,bwd,02,1024,64,False,FlashAttention-1,True,ok,,6.620000e-03
+6,bwd,02,1024,64,False,xFormers,True,ok,,1.001799e-02
+6,bwd,02,1024,64,False,FlashAttention Triton,True,ok,,7.193826e-03
+6,bwd,02,1024,64,False,FlashAttention-2,True,ok,,4.768810e-03
+6,bwd,03,2048,64,False,PyTorch,True,ok,,4.018634e-02
+6,bwd,03,2048,64,False,FlashAttention-1,True,ok,,1.091000e-02
+6,bwd,03,2048,64,False,xFormers,True,ok,,1.811298e-02
+6,bwd,03,2048,64,False,FlashAttention Triton,True,ok,,1.353629e-02
+6,bwd,03,2048,64,False,FlashAttention-2,True,ok,,7.893625e-03
+6,bwd,04,4096,64,False,PyTorch,True,ok,,7.159367e-02
+6,bwd,04,4096,64,False,FlashAttention-1,True,ok,,2.048000e-02
+6,bwd,04,4096,64,False,xFormers,True,ok,,3.969502e-02
+6,bwd,04,4096,64,False,FlashAttention Triton,True,ok,,2.426831e-02
+6,bwd,04,4096,64,False,FlashAttention-2,True,ok,,1.402086e-02
+6,bwd,05,8192,64,False,PyTorch,True,ok,,1.453665e-01
+6,bwd,05,8192,64,False,FlashAttention-1,True,ok,,3.951000e-02
+6,bwd,05,8192,64,False,xFormers,True,ok,,7.547600e-02
+6,bwd,05,8192,64,False,FlashAttention Triton,True,ok,,4.417873e-02
+6,bwd,05,8192,64,False,FlashAttention-2,True,ok,,2.667804e-02
+6,bwd,06,16384,64,False,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+6,bwd,06,16384,64,False,FlashAttention-1,True,ok,,7.543000e-02
+6,bwd,06,16384,64,False,xFormers,True,ok,,1.412260e-01
+6,bwd,06,16384,64,False,FlashAttention Triton,True,ok,,1.057812e-01
+6,bwd,06,16384,64,False,FlashAttention-2,True,ok,,5.232469e-02
+6,bwd,07,512,128,False,PyTorch,True,ok,,7.184282e-03
+6,bwd,07,512,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,07,512,128,False,xFormers,True,ok,,1.618913e-02
+6,bwd,07,512,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,07,512,128,False,FlashAttention-2,True,ok,,3.316083e-03
+6,bwd,08,1024,128,False,PyTorch,True,ok,,1.100910e-02
+6,bwd,08,1024,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,08,1024,128,False,xFormers,True,ok,,3.058332e-02
+6,bwd,08,1024,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,08,1024,128,False,FlashAttention-2,True,ok,,4.887536e-03
+6,bwd,09,2048,128,False,PyTorch,True,ok,,2.026637e-02
+6,bwd,09,2048,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,09,2048,128,False,xFormers,True,ok,,6.151669e-02
+6,bwd,09,2048,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,09,2048,128,False,FlashAttention-2,True,ok,,8.084480e-03
+6,bwd,10,4096,128,False,PyTorch,True,ok,,4.009588e-02
+6,bwd,10,4096,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,10,4096,128,False,xFormers,True,ok,,1.289990e-01
+6,bwd,10,4096,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,10,4096,128,False,FlashAttention-2,True,ok,,1.449972e-02
+6,bwd,11,8192,128,False,PyTorch,True,ok,,7.574018e-02
+6,bwd,11,8192,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,11,8192,128,False,xFormers,True,ok,,2.595771e-01
+6,bwd,11,8192,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,11,8192,128,False,FlashAttention-2,True,ok,,2.740467e-02
+6,bwd,12,16384,128,False,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+6,bwd,12,16384,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,12,16384,128,False,xFormers,True,ok,,5.045502e-01
+6,bwd,12,16384,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,12,16384,128,False,FlashAttention-2,True,ok,,5.319051e-02
+6,bwd,13,512,64,True,PyTorch,True,ok,,1.095793e-02
+6,bwd,13,512,64,True,FlashAttention-1,True,ok,,3.130000e-03
+6,bwd,13,512,64,True,xFormers,True,ok,,4.224763e-03
+6,bwd,13,512,64,True,FlashAttention Triton,True,ok,,3.712923e-03
+6,bwd,13,512,64,True,FlashAttention-2,True,ok,,2.758791e-03
+6,bwd,14,1024,64,True,PyTorch,True,ok,,1.881148e-02
+6,bwd,14,1024,64,True,FlashAttention-1,True,ok,,4.840000e-03
+6,bwd,14,1024,64,True,xFormers,True,ok,,6.490000e-03
+6,bwd,14,1024,64,True,FlashAttention Triton,True,ok,,5.323055e-03
+6,bwd,14,1024,64,True,FlashAttention-2,True,ok,,3.538589e-03
+6,bwd,15,2048,64,True,PyTorch,True,ok,,3.756831e-02
+6,bwd,15,2048,64,True,FlashAttention-1,True,ok,,7.300000e-03
+6,bwd,15,2048,64,True,xFormers,True,ok,,1.081606e-02
+6,bwd,15,2048,64,True,FlashAttention Triton,True,ok,,8.791333e-03
+6,bwd,15,2048,64,True,FlashAttention-2,True,ok,,5.206226e-03
+6,bwd,16,4096,64,True,PyTorch,True,ok,,7.149806e-02
+6,bwd,16,4096,64,True,FlashAttention-1,True,ok,,1.244000e-02
+6,bwd,16,4096,64,True,xFormers,True,ok,,2.014189e-02
+6,bwd,16,4096,64,True,FlashAttention Triton,True,ok,,1.453211e-02
+6,bwd,16,4096,64,True,FlashAttention-2,True,ok,,8.463688e-03
+6,bwd,17,8192,64,True,PyTorch,True,ok,,1.447431e-01
+6,bwd,17,8192,64,True,FlashAttention-1,True,ok,,2.276000e-02
+6,bwd,17,8192,64,True,xFormers,True,ok,,3.984010e-02
+6,bwd,17,8192,64,True,FlashAttention Triton,True,ok,,2.453779e-02
+6,bwd,17,8192,64,True,FlashAttention-2,True,ok,,1.499251e-02
+6,bwd,18,16384,64,True,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+6,bwd,18,16384,64,True,FlashAttention-1,True,ok,,4.217000e-02
+6,bwd,18,16384,64,True,xFormers,True,ok,,7.974573e-02
+6,bwd,18,16384,64,True,FlashAttention Triton,True,ok,,6.533647e-02
+6,bwd,18,16384,64,True,FlashAttention-2,True,ok,,2.801717e-02
+6,bwd,19,512,128,True,PyTorch,True,ok,,7.184071e-03
+6,bwd,19,512,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,19,512,128,True,xFormers,True,ok,,9.155597e-03
+6,bwd,19,512,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,19,512,128,True,FlashAttention-2,True,ok,,2.643285e-03
+6,bwd,20,1024,128,True,PyTorch,True,ok,,1.108040e-02
+6,bwd,20,1024,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,20,1024,128,True,xFormers,True,ok,,1.631059e-02
+6,bwd,20,1024,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,20,1024,128,True,FlashAttention-2,True,ok,,3.432193e-03
+6,bwd,21,2048,128,True,PyTorch,True,ok,,2.025710e-02
+6,bwd,21,2048,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,21,2048,128,True,xFormers,True,ok,,3.234536e-02
+6,bwd,21,2048,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,21,2048,128,True,FlashAttention-2,True,ok,,5.038860e-03
+6,bwd,22,4096,128,True,PyTorch,True,ok,,3.722955e-02
+6,bwd,22,4096,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,22,4096,128,True,xFormers,True,ok,,6.516418e-02
+6,bwd,22,4096,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,22,4096,128,True,FlashAttention-2,True,ok,,8.292294e-03
+6,bwd,23,8192,128,True,PyTorch,True,ok,,7.549541e-02
+6,bwd,23,8192,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,23,8192,128,True,xFormers,True,ok,,1.318005e-01
+6,bwd,23,8192,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,23,8192,128,True,FlashAttention-2,True,ok,,1.472072e-02
+6,bwd,24,16384,128,True,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+6,bwd,24,16384,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+6,bwd,24,16384,128,True,xFormers,True,ok,,2.585810e-01
+6,bwd,24,16384,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+6,bwd,24,16384,128,True,FlashAttention-2,True,ok,,2.809269e-02
+4,fwd_bwd,01,512,64,False,PyTorch,True,ok,,1.540938e-02
+4,fwd_bwd,01,512,64,False,FlashAttention-1,True,ok,,5.160000e-03
+4,fwd_bwd,01,512,64,False,xFormers,True,ok,,7.227711e-03
+4,fwd_bwd,01,512,64,False,FlashAttention Triton,True,ok,,5.167290e-03
+4,fwd_bwd,01,512,64,False,FlashAttention-2,True,ok,,3.821708e-03
+4,fwd_bwd,02,1024,64,False,PyTorch,True,ok,,2.640846e-02
+4,fwd_bwd,02,1024,64,False,FlashAttention-1,True,ok,,9.590000e-03
+4,fwd_bwd,02,1024,64,False,xFormers,True,ok,,1.219730e-02
+4,fwd_bwd,02,1024,64,False,FlashAttention Triton,True,ok,,8.647972e-03
+4,fwd_bwd,02,1024,64,False,FlashAttention-2,True,ok,,6.082176e-03
+4,fwd_bwd,03,2048,64,False,PyTorch,True,ok,,5.854309e-02
+4,fwd_bwd,03,2048,64,False,FlashAttention-1,True,ok,,1.630000e-02
+4,fwd_bwd,03,2048,64,False,xFormers,True,ok,,2.217093e-02
+4,fwd_bwd,03,2048,64,False,FlashAttention Triton,True,ok,,1.623523e-02
+4,fwd_bwd,03,2048,64,False,FlashAttention-2,True,ok,,1.042666e-02
+4,fwd_bwd,04,4096,64,False,PyTorch,True,ok,,1.026578e-01
+4,fwd_bwd,04,4096,64,False,FlashAttention-1,True,ok,,3.015000e-02
+4,fwd_bwd,04,4096,64,False,xFormers,True,ok,,4.762153e-02
+4,fwd_bwd,04,4096,64,False,FlashAttention Triton,True,ok,,2.946798e-02
+4,fwd_bwd,04,4096,64,False,FlashAttention-2,True,ok,,1.885512e-02
+4,fwd_bwd,05,8192,64,False,PyTorch,True,ok,,2.052975e-01
+4,fwd_bwd,05,8192,64,False,FlashAttention-1,True,ok,,5.857000e-02
+4,fwd_bwd,05,8192,64,False,xFormers,True,ok,,9.165444e-02
+4,fwd_bwd,05,8192,64,False,FlashAttention Triton,True,ok,,5.459980e-02
+4,fwd_bwd,05,8192,64,False,FlashAttention-2,True,ok,,3.622190e-02
+4,fwd_bwd,06,16384,64,False,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+4,fwd_bwd,06,16384,64,False,FlashAttention-1,True,ok,,1.139600e-01
+4,fwd_bwd,06,16384,64,False,xFormers,True,ok,,1.738282e-01
+4,fwd_bwd,06,16384,64,False,FlashAttention Triton,True,ok,,1.268706e-01
+4,fwd_bwd,06,16384,64,False,FlashAttention-2,True,ok,,7.179259e-02
+4,fwd_bwd,07,512,128,False,PyTorch,True,ok,,1.035932e-02
+4,fwd_bwd,07,512,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,07,512,128,False,xFormers,True,ok,,1.742227e-02
+4,fwd_bwd,07,512,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,07,512,128,False,FlashAttention-2,True,ok,,3.975843e-03
+4,fwd_bwd,08,1024,128,False,PyTorch,True,ok,,1.569525e-02
+4,fwd_bwd,08,1024,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,08,1024,128,False,xFormers,True,ok,,3.290076e-02
+4,fwd_bwd,08,1024,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,08,1024,128,False,FlashAttention-2,True,ok,,6.340713e-03
+4,fwd_bwd,09,2048,128,False,PyTorch,True,ok,,3.013219e-02
+4,fwd_bwd,09,2048,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,09,2048,128,False,xFormers,True,ok,,6.597878e-02
+4,fwd_bwd,09,2048,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,09,2048,128,False,FlashAttention-2,True,ok,,1.072780e-02
+4,fwd_bwd,10,4096,128,False,PyTorch,True,ok,,5.647731e-02
+4,fwd_bwd,10,4096,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,10,4096,128,False,xFormers,True,ok,,1.377495e-01
+4,fwd_bwd,10,4096,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,10,4096,128,False,FlashAttention-2,True,ok,,1.953266e-02
+4,fwd_bwd,11,8192,128,False,PyTorch,True,ok,,1.060257e-01
+4,fwd_bwd,11,8192,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,11,8192,128,False,xFormers,True,ok,,2.771911e-01
+4,fwd_bwd,11,8192,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,11,8192,128,False,FlashAttention-2,True,ok,,3.720094e-02
+4,fwd_bwd,12,16384,128,False,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+4,fwd_bwd,12,16384,128,False,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,12,16384,128,False,xFormers,True,ok,,5.392985e-01
+4,fwd_bwd,12,16384,128,False,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,12,16384,128,False,FlashAttention-2,True,ok,,7.291981e-02
+4,fwd_bwd,13,512,64,True,PyTorch,True,ok,,1.704000e-02
+4,fwd_bwd,13,512,64,True,FlashAttention-1,True,ok,,4.410000e-03
+4,fwd_bwd,13,512,64,True,xFormers,True,ok,,4.881562e-03
+4,fwd_bwd,13,512,64,True,FlashAttention Triton,True,ok,,4.283681e-03
+4,fwd_bwd,13,512,64,True,FlashAttention-2,True,ok,,3.491579e-03
+4,fwd_bwd,14,1024,64,True,PyTorch,True,ok,,3.101872e-02
+4,fwd_bwd,14,1024,64,True,FlashAttention-1,True,ok,,7.030000e-03
+4,fwd_bwd,14,1024,64,True,xFormers,True,ok,,7.927227e-03
+4,fwd_bwd,14,1024,64,True,FlashAttention Triton,True,ok,,6.252450e-03
+4,fwd_bwd,14,1024,64,True,FlashAttention-2,True,ok,,4.431547e-03
+4,fwd_bwd,15,2048,64,True,PyTorch,True,ok,,6.476300e-02
+4,fwd_bwd,15,2048,64,True,FlashAttention-1,True,ok,,1.065000e-02
+4,fwd_bwd,15,2048,64,True,xFormers,True,ok,,1.312976e-02
+4,fwd_bwd,15,2048,64,True,FlashAttention Triton,True,ok,,1.043807e-02
+4,fwd_bwd,15,2048,64,True,FlashAttention-2,True,ok,,6.807498e-03
+4,fwd_bwd,16,4096,64,True,PyTorch,True,ok,,1.205201e-01
+4,fwd_bwd,16,4096,64,True,FlashAttention-1,True,ok,,1.827000e-02
+4,fwd_bwd,16,4096,64,True,xFormers,True,ok,,2.451548e-02
+4,fwd_bwd,16,4096,64,True,FlashAttention Triton,True,ok,,1.749747e-02
+4,fwd_bwd,16,4096,64,True,FlashAttention-2,True,ok,,1.134033e-02
+4,fwd_bwd,17,8192,64,True,PyTorch,True,ok,,2.418092e-01
+4,fwd_bwd,17,8192,64,True,FlashAttention-1,True,ok,,3.327000e-02
+4,fwd_bwd,17,8192,64,True,xFormers,True,ok,,4.845158e-02
+4,fwd_bwd,17,8192,64,True,FlashAttention Triton,True,ok,,3.023074e-02
+4,fwd_bwd,17,8192,64,True,FlashAttention-2,True,ok,,2.070789e-02
+4,fwd_bwd,18,16384,64,True,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+4,fwd_bwd,18,16384,64,True,FlashAttention-1,True,ok,,6.279000e-02
+4,fwd_bwd,18,16384,64,True,xFormers,True,ok,,9.747515e-02
+4,fwd_bwd,18,16384,64,True,FlashAttention Triton,True,ok,,7.641453e-02
+4,fwd_bwd,18,16384,64,True,FlashAttention-2,True,ok,,3.939514e-02
+4,fwd_bwd,19,512,128,True,PyTorch,True,ok,,1.102757e-02
+4,fwd_bwd,19,512,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,19,512,128,True,xFormers,True,ok,,9.937669e-03
+4,fwd_bwd,19,512,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,19,512,128,True,FlashAttention-2,True,ok,,3.397237e-03
+4,fwd_bwd,20,1024,128,True,PyTorch,True,ok,,1.804272e-02
+4,fwd_bwd,20,1024,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,20,1024,128,True,xFormers,True,ok,,1.769681e-02
+4,fwd_bwd,20,1024,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,20,1024,128,True,FlashAttention-2,True,ok,,4.331789e-03
+4,fwd_bwd,21,2048,128,True,PyTorch,True,ok,,3.460083e-02
+4,fwd_bwd,21,2048,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,21,2048,128,True,xFormers,True,ok,,3.485018e-02
+4,fwd_bwd,21,2048,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,21,2048,128,True,FlashAttention-2,True,ok,,6.928133e-03
+4,fwd_bwd,22,4096,128,True,PyTorch,True,ok,,6.314362e-02
+4,fwd_bwd,22,4096,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,22,4096,128,True,xFormers,True,ok,,6.981020e-02
+4,fwd_bwd,22,4096,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,22,4096,128,True,FlashAttention-2,True,ok,,1.154622e-02
+4,fwd_bwd,23,8192,128,True,PyTorch,True,ok,,1.246012e-01
+4,fwd_bwd,23,8192,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,23,8192,128,True,xFormers,True,ok,,1.408551e-01
+4,fwd_bwd,23,8192,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,23,8192,128,True,FlashAttention-2,True,ok,,2.088590e-02
+4,fwd_bwd,24,16384,128,True,PyTorch,False,skipped,"PT skip (seq > 8k, paper protocol)",
+4,fwd_bwd,24,16384,128,True,FlashAttention-1,False,hardware_required,FA1 hdim>64 backward requires A100/H100,
+4,fwd_bwd,24,16384,128,True,xFormers,True,ok,,2.771863e-01
+4,fwd_bwd,24,16384,128,True,FlashAttention Triton,False,shmem_oom,Triton SRAM > A6000 SM86 limit (~100KB),
+4,fwd_bwd,24,16384,128,True,FlashAttention-2,True,ok,,4.099882e-02
